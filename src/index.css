@@ -1,6 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -10,4 +12,328 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* ==================== CLINICAL REPORT PRINT & SCREEN DESIGN ==================== */
+
+@media print {
+
+  /* Reset html & body so MUI modal overflow lock doesn't clip multi-page printouts */
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide the main application root and modal backdrops/UI controls */
+  #root,
+  .MuiModal-backdrop,
+  .no-print,
+  .MuiModal-root:not(:has(#clinical-printable-preview)):not(:has(#printable-followup-document)) {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Reset MUI Modal containers so they expand into standard document layout */
+  .MuiModal-root {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+  }
+
+  .MuiModalDialog-root {
+    position: static !important;
+    display: block !important;
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  /* Hide modal close button and non-printable elements inside dialog */
+  .MuiModalClose-root,
+  .MuiModalDialog-root > button,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure the printable report container fits perfectly and flows across pages */
+  #clinical-printable-preview,
+  #printable-followup-document,
+  .clinical-report-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  /* Set standard A4 portrait size with appropriate margins */
+  @page {
+    size: A4 portrait;
+    margin: 1.2cm 1cm;
+  }
+
+  /* Prevent awkward page breaks inside cards, sections, tables, and signatures */
+  .print-avoid-break,
+  .report-section-card,
+  .report-table,
+  .assessment-table,
+  .report-signature-container {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+/* Screen and Print CSS for high fidelity clinical report */
+.clinical-report-container {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  line-height: 1.5;
+  background-color: #ffffff;
+}
+
+.report-header-letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 3px double #0284c7;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.report-header-left {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.report-logo-icon {
+  color: #0284c7;
+}
+
+.report-hospital-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: #0f172a;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.report-hospital-subtitle {
+  font-size: 11px;
+  color: #475569;
+  margin: 2px 0 0 0;
+}
+
+.report-header-right {
+  text-align: right;
+}
+
+.report-meta-id {
+  font-size: 10px;
+  color: #0f172a;
+  font-weight: 700;
+  margin: 0;
+}
+
+.report-meta-ver {
+  font-size: 9px;
+  color: #64748b;
+  margin: 2px 0 0 0;
+}
+
+.report-title-section {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.report-title-main {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: #1e3a8a;
+  margin: 0;
+}
+
+.report-title-sub {
+  font-weight: 700;
+  font-size: 12px;
+  color: #475569;
+  letter-spacing: 0.5px;
+  margin: 4px 0 0 0;
+}
+
+/* Demographics styling */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 11.5px;
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  vertical-align: middle;
+}
+
+.report-table td.label {
+  background-color: #f8fafc;
+  font-weight: 600;
+  color: #334155;
+  width: 15%;
+}
+
+.report-table td.value {
+  color: #0f172a;
+  font-weight: 500;
+  width: 35%;
+}
+
+/* Section elements */
+.report-section-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+}
+
+.report-section-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-left: 4px solid #0284c7;
+  padding-left: 8px;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.report-section-notes {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 11px;
+  color: #475569;
+}
+
+.report-section-notes strong {
+  color: #334155;
+}
+
+/* Assessment Matrix */
+.assessment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.assessment-table th {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+  text-align: left;
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+}
+
+.assessment-table td {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+/* Plan / Impressions Section */
+.report-plan-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-plan-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.report-plan-column {
+  padding: 4px 0;
+}
+
+.report-plan-column-border {
+  padding: 4px 0;
+  border-left: 1px solid #cbd5e1;
+  padding-left: 16px;
+}
+
+.report-plan-fullwidth {
+  border-top: 1px solid #cbd5e1;
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+/* Signature */
+.report-signature-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 24px;
+  padding-top: 12px;
+}
+
+.report-signature-box {
+  width: 260px;
+  font-size: 12px;
+}
+
+.report-signature-line-label {
+  font-weight: 700;
+  color: #334155;
+}
+
+.report-signature-sign {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #1e3a8a;
+  border-bottom: 1px solid #94a3b8;
+  padding: 0 16px 2px 16px;
+  display: inline-block;
+  min-width: 140px;
 }
