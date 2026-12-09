@@ -98,13 +98,12 @@ export default function UserRightsMaster() {
       const payload = {
         em_id: Number(formData.em_id),
         menuslno: Number(formData.menuslno),
-        status: formData.status ? 1 : 0,
-        created_by: EmpauthId(),
-        edited_by: EmpauthId()
+        status: formData.status ? 1 : 0
       };
 
       if (editMode) {
         payload.user_slno = formData.user_slno;
+        payload.edited_by = EmpauthId();
         const response = await axioslogin.patch('/therapyuserrights', payload);
 
         if (response.data && response.data.success === 1) {
@@ -115,6 +114,7 @@ export default function UserRightsMaster() {
           errorNofity(response.data?.message || 'Failed to update user rights');
         }
       } else {
+        payload.created_by = EmpauthId();
         const response = await axioslogin.post('/therapyuserrights', payload);
 
         if (response.data && response.data.success === 1) {
